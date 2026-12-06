@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>User Registration</h2>
+        <form method="post">
+            Name:      <input type="text" name="name" required><br><br>
+            Vehicle No:<input type="text" name="vehicle" required><br><br>
+            Username:  <input type="text" name="username" required><br><br>
+            Password:  <input type="password" name="password" required><br><br>
+            <button type="submit" class="btn btn-green">Register</button>
+        </form>
+        <p style="color:red;">{{ error }}</p>
+        <br>
+        <a href="/">Back</a>
+    </div>
+</body>
+</html>

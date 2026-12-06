@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚗 User Dashboard</h1>
+
+    <form method="POST" action="/park">
+        <button class="btn btn-green">
+            <i class="fas fa-parking icon"></i> Park Vehicle
+        </button>
+    </form>
+
+    <form method="POST" action="/exit_vehicle">
+        <button class="btn btn-red">
+            <i class="fas fa-sign-out-alt icon"></i> Exit Vehicle
+        </button>
+    </form>
+
+    <a href="/logout">
+        <button class="btn btn-blue">
+            <i class="fas fa-power-off icon"></i> Logout
+        </button>
+    </a>
+    
+    <h3>Parking Status</h3>
+    <table>
+        <tr>
+            <th>Slot</th>
+            <th>Status</th>
+            <th>Vehicle</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+        </tr>
+
+        {% for row in parking %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td class="{{ 'free' if row[1]=='Free' else 'occupied' }}">
+                {{ row[1] }}
+            </td>
+            <td>{{ row[2] or '-' }}</td>
+            <td>{{ row[3] or '-' }}</td>
+            <td>{{ row[4] or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>👨‍💼 Admin Dashboard</h1>
+
+    <div class="navbar">
+        <a href="/logout" class="btn btn-red">Logout</a>
+    </div>
+
+    <h3>Add Parking Slots</h3>
+    <form method="POST">
+        Add Slots:<input type="number" name="slots" placeholder="Enter Number of Slots" required>
+        <button class="btn btn-blue">Add Slots</button>
+    </form>
+
+    <h3>Parking Status</h3>
+    <table>
+        <tr>
+          <th>Slot</th>
+          <th>Status</th>
+          <th>Vehicle</th>
+          <th>Entry Time</th>
+          <th>Exit Time</th>
+        </tr>
+
+        {% for row in parking %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td class="{{ 'free' if row[1]=='Free' else 'occupied' }}">
+            {{ row[1] }}
+          </td>
+          <td>{{ row[2] or '-' }}</td>
+          <td>{{ row[3] or '-' }}</td>
+          <td>{{ row[4] or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

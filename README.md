@@ -34,7 +34,7 @@ Smart-Parking-System/
 │   ├── admin_dashboard.html
 │   ├── admin_login.html
 │   ├── home.html
-│   ├── registration.html
+│   ├── register.html
 │   ├── user_dashboard.html
 │   └── user_login.html
 │

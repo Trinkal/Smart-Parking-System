@@ -29,13 +29,17 @@ Project Structure
 Smart-Parking-System/
 │
 ├── app.py
+│
 ├── templates/
-│   └── HTML files
+│   ├── admin_dashboard.html
+│   ├── admin_login.html
+│   ├── home.html
+│   ├── registration.html
+│   ├── user_dashboard.html
+│   └── user_login.html
 │
 ├── static/
 │   └── style.css
-│
-└── README.md
 
 Installation and Setup
 
